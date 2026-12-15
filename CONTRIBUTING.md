@@ -18,7 +18,8 @@ Thanks for helping. To add an entry:
    [Preserved](README.md#preserved) as an Internet Archive copy.
 
 3. Add a line for each new link to [`titles.tsv`](titles.tsv): the URL, a TAB, and a stable
-   part of the page's current `<title>` (for a GitHub repository, `owner/name`).
+   part of the page's current `<title>` (for a GitHub repository, `owner/name`). If the site
+   works for people but times out for GitHub's runners, add a TAB and `blocks-ci`.
 
 4. Check it before you open the pull request:
 

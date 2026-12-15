@@ -3,7 +3,11 @@
 
 titles.tsv holds one line per link: the URL, a TAB, and a piece of text that the page's
 <title> must contain (compared without regard to case). Lines that are empty or start
-with '#' are skipped.
+with '#' are skipped. A third column "blocks-ci" marks a site that turns away GitHub's
+runners while it works for people: for it a timeout or refused connection is a warning.
+
+A bot-check page ("One moment, please...", "Just a moment...") is always a warning, not a
+failure: the site is there, it only would not show its page to the checker.
 
 Usage: python check_titles.py [titles.tsv] [README.md]
 
@@ -28,6 +32,7 @@ TIMEOUT = 30
 ATTEMPTS = 4
 WORKERS = 6
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title\s*>", re.IGNORECASE | re.DOTALL)
+CHALLENGE_TITLES = ("one moment, please", "just a moment", "attention required", "checking your browser")
 README_LINK_RE = re.compile(r"\]\((https?://[^)\s]+)\)")
 
 
@@ -47,8 +52,8 @@ def fetch(url):
         return response.status, response.geturl(), body.decode(charset, errors="replace")
 
 
-def check(url, expected):
-    """Return None when url passes, or a line saying why it failed."""
+def check(url, expected, blocks_ci=False):
+    """Return (None, None) when url passes, else (failure, None) or (None, warning)."""
     last_error = ""
     for attempt in range(ATTEMPTS):
         try:
@@ -64,11 +69,15 @@ def check(url, expected):
                 match = TITLE_RE.search(text)
                 title = " ".join(html.unescape(match.group(1)).split()) if match else ""
                 if expected.casefold() in title.casefold():
-                    return None
-                return f"{url}\n    title {title!r} does not contain {expected!r}"
+                    return None, None
+                if any(title.casefold().startswith(c) for c in CHALLENGE_TITLES):
+                    return None, f"{url}\n    a bot-check page ({title!r}); not checked"
+                return f"{url}\n    title {title!r} does not contain {expected!r}", None
         if attempt + 1 < ATTEMPTS:
             time.sleep(5 * 2**attempt)  # 5, 10, 20 s: rate limits (429) usually clear
-    return f"{url}\n    {last_error}"
+    if blocks_ci and not last_error.startswith("HTTP "):
+        return None, f"{url}\n    {last_error} (marked blocks-ci)"
+    return f"{url}\n    {last_error}", None
 
 
 def read_titles(path):
@@ -79,9 +88,9 @@ def read_titles(path):
             if not line.strip() or line.startswith("#"):
                 continue
             parts = line.split("\t")
-            if len(parts) != 2 or not parts[0] or not parts[1]:
-                raise ValueError(f"{path}:{number}: expected 'url<TAB>title text', got {line!r}")
-            entries.append((parts[0], parts[1]))
+            if len(parts) not in (2, 3) or not parts[0] or not parts[1] or parts[2:] not in ([], ["blocks-ci"]):
+                raise ValueError(f"{path}:{number}: expected 'url<TAB>title text[<TAB>blocks-ci]', got {line!r}")
+            entries.append((parts[0], parts[1], parts[2:] == ["blocks-ci"]))
     return entries
 
 
@@ -89,7 +98,7 @@ def coverage(entries, readme):
     """Return lines for README links missing from titles.tsv and the other way round."""
     with open(readme, encoding="utf-8") as text:
         links = {link for link in README_LINK_RE.findall(text.read()) if not link.endswith(".svg")}
-    listed = {url for url, _ in entries}
+    listed = {url for url, *_ in entries}
     problems = [f"{url}\n    in {readme} but has no line in titles.tsv" for url in sorted(links - listed)]
     problems += [f"{url}\n    in titles.tsv but not in {readme}" for url in sorted(listed - links)]
     return problems
@@ -108,12 +117,16 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(lambda entry: check(*entry), entries))
-    broken = [result for result in results if result]
+    broken = [failure for failure, _ in results if failure]
+    warnings = [warning for _, warning in results if warning]
     failures += broken
 
     for failure in failures:
         print(failure)
-    print(f"{len(entries) - len(broken)} of {len(entries)} links passed.")
+    for warning in warnings:
+        print(f"warning: {warning}")
+    passed = len(entries) - len(broken) - len(warnings)
+    print(f"{passed} of {len(entries)} links passed, {len(warnings)} warnings.")
     return 1 if failures else 0
 
 
