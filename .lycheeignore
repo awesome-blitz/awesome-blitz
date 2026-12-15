@@ -1,0 +1,9 @@
+# Links lychee skips. Each one is still checked by .github/check_titles.py (titles.tsv),
+# which retries slowly and sends a browser User-Agent.
+
+# Discord answers automated requests from CI with 429 (rate limited) or a bot check.
+^https://discord\.com/invite/
+
+# The Wayback Machine rate-limits bursts of requests (429) and is often slow from CI runners.
+^https://web\.archive\.org/web/
+^https://archive\.org/details/

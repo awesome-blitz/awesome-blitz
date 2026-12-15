@@ -1,0 +1,112 @@
+# url<TAB>text that the page's <title> must contain (case is ignored). One line per link in README.md.
+https://awesome.re	sindresorhus/awesome
+https://blitzresearch.itch.io/blitz3d	Blitz3D by Blitz Research
+https://nitrologic.itch.io/blitz3d	Blitz3D Legacy Files
+https://github.com/blitz-research/blitz3d_soloud	blitz-research/blitz3d_soloud
+https://github.com/blitz-research/blitz3d	blitz-research/blitz3d
+https://nitrologic.itch.io/blitzmax	BlitzMax by skid
+https://github.com/blitz-research/blitzmax	blitz-research/blitzmax
+https://github.com/blitz-research/blitzplus_msvc2017	blitz-research/blitzplus_msvc2017
+https://blitz3d-ng.github.io/	Blitz3D "NG"
+https://github.com/blitz3d-ng/package	blitz3d-ng/package
+https://github.com/ZiYueCommentary/Blitz3D	ZiYueCommentary/Blitz3D
+https://xaymar.itch.io/blitzllvm	BlitzLLVM
+https://github.com/Xaymar/BlitzLLVM	Xaymar/BlitzLLVM
+https://blitzmax.org/	BlitzMax
+https://github.com/bmx-ng/bmx-ng	bmx-ng/bmx-ng
+https://github.com/Farbfinsternis/bltznxt	Farbfinsternis/bltznxt
+https://github.com/Euclid-Labs-Studio/BlitzPRO	Euclid-Labs-Studio/BlitzPRO
+https://github.com/blitzimagine/BlitzSharp3D	blitzimagine/BlitzSharp3D
+https://github.com/Team-X3D/BlitzX3D	Team-X3D/BlitzX3D
+https://github.com/bolt3d-engine/bolt3d	bolt3d-engine/bolt3d
+https://github.com/ZiYueCommentary/ZiYue4D	ZiYueCommentary/ZiYue4D
+https://github.com/AmiBlitz/AmiBlitz3	AmiBlitz/AmiBlitz3
+https://github.com/nitrologic/blitz2	nitrologic/blitz2
+https://www.cerberus-x.com/	Cerberus X
+https://github.com/blitz-research/monkey2	blitz-research/monkey2
+https://blitzresearch.itch.io/monkeyx	Monkey X by Blitz Research
+https://github.com/wonkey-coders/wonkey	wonkey-coders/wonkey
+https://marketplace.visualstudio.com/items?itemName=dones.blitz3d	Blitz3D - Visual Studio Marketplace
+https://github.com/denesfilotas/vscode-blitz3d	denesfilotas/vscode-blitz3d
+https://github.com/MickGyver/vscode-amiga-blitzbasic	MickGyver/vscode-amiga-blitzbasic
+https://github.com/HumanGamer/BlitzMaster	HumanGamer/BlitzMaster
+https://marketplace.visualstudio.com/items?itemName=Hezkore.blitzmax	BlitzMax - Visual Studio Marketplace
+https://github.com/Hezkore/vscode-blitzmax-support	Hezkore/vscode-blitzmax-support
+https://github.com/EngiN33R/zed-blitzmax	EngiN33R/zed-blitzmax
+https://www.sodaware.net/dev/tools/blitzmax-mode/	blitzmax-mode
+https://github.com/Sodaware/blitzmax-mode	Sodaware/blitzmax-mode
+https://github.com/GWRon/blitzmax-geany-plugin	GWRon/blitzmax-geany-plugin
+https://github.com/bmx-ng/maxide	bmx-ng/maxide
+https://github.com/mscansian/b3d-astar-pathfinding	mscansian/b3d-astar-pathfinding
+https://www.sodaware.net/dev/blitz/libs/blitz.zipapi/	Blitz.ZipApi
+https://github.com/Sodaware/blitz.zipapi	Sodaware/blitz.zipapi
+https://github.com/AnalogFeelings/Blitzcord	AnalogFeelings/Blitzcord
+https://github.com/AnalogFeelings/BlitzHash	AnalogFeelings/BlitzHash
+https://github.com/vektordex/BlitzNav	vektordex/BlitzNav
+https://github.com/ZiYueCommentary/BlitzToolbox	ZiYueCommentary/BlitzToolbox
+https://github.com/AlexCeleste/bOGL-2	AlexCeleste/bOGL-2
+https://github.com/blitz-research/libsgd	blitz-research/libsgd
+https://github.com/angros47/OpenB3D	angros47/OpenB3D
+https://www.sodaware.net/dev/blitz/libs/	Blitz Libraries
+https://github.com/maxmods/bah.mod	maxmods/bah.mod
+https://github.com/bmx-ng/database.mod	bmx-ng/database.mod
+https://github.com/GWRon/Dig	GWRon/Dig
+https://github.com/bmx-ng/imgui.mod	bmx-ng/imgui.mod
+https://github.com/bmx-ng/maxgui.mod	bmx-ng/maxgui.mod
+https://github.com/si-design/minib3d	si-design/minib3d
+https://github.com/markcwm/openb3d.mod	markcwm/openb3d.mod
+https://github.com/bmx-ng/ray.mod	bmx-ng/ray.mod
+https://github.com/bmx-ng/sdl.mod	bmx-ng/sdl.mod
+https://github.com/bmx-ng/steam.mod	bmx-ng/steam.mod
+https://github.com/juanjp600/B3DDecomp	juanjp600/B3DDecomp
+https://github.com/Kippykip/B3DExport	Kippykip/B3DExport
+http://www.fragmosoft.com/	Fragmosoft
+https://github.com/wiebow/guide	wiebow/guide
+https://github.com/GreenXenith/io_scene_b3d	GreenXenith/io_scene_b3d
+https://github.com/joric/io_scene_b3d	joric/io_scene_b3d
+https://rcce.rydetec.com/	RealmCrafter: Community Edition
+https://github.com/RydeTec/rcce2	RydeTec/rcce2
+https://github.com/Hezkore/setup-blitzmax-action	Hezkore/setup-blitzmax-action
+https://www.unwrap3d.com/u3d/index.aspx	Ultimate Unwrap 3D
+https://github.com/Yackerw/UnityB3D	Yackerw/UnityB3D
+https://github.com/Syllenze/Blitz3D-Sonic-World-Engine	Syllenze/Blitz3D-Sonic-World-Engine
+https://www.scpcbgame.com/	SCP - Containment Breach
+https://github.com/Regalis11/scpcb	Regalis11/scpcb
+https://github.com/Jabka666/scpcb-ue-my	Jabka666/scpcb-ue-my
+https://www.unrealsoftware.de/game_stranded2.php	Unreal Software
+https://github.com/shlifedev/Stranded-II-Modern	shlifedev/Stranded-II-Modern
+https://www.tvtower.org/	TVTower
+https://github.com/TVTower/TVTower	TVTower/TVTower
+https://github.com/nitrologic/bbarchives	nitrologic/bbarchives
+https://github.com/ZiYueCommentary/Blitz-Basic-Language-Reference	ZiYueCommentary/Blitz-Basic-Language-Reference
+https://github.com/Blitz-Community/Publications	Blitz-Community/Publications
+https://github.com/harnessyourhopes/Blitz3D-Documentation	harnessyourhopes/Blitz3D-Documentation
+https://github.com/Pakz001/Blitz3d	Pakz001/Blitz3d
+https://github.com/nitrologic/blitz3d	nitrologic/blitz3d
+https://blitz-community.github.io/blitzbasic-backup/	Blitz News
+https://blitzmax.org/docs/en/api/intro/	Introduction · BlitzMax
+https://github.com/Blitz-Community/blitzmax	Blitz-Community/blitzmax
+https://blitzmax.org/docs/en/community/resources/	Resources · BlitzMax
+https://github.com/woollybah/blitzmax-design-patterns	woollybah/blitzmax-design-patterns
+https://blitzmax.org/docs/en/setup/get_started/	Getting Started · BlitzMax
+https://github.com/Pakz001/blitzplusexamples	Pakz001/blitzplusexamples
+https://github.com/topics/blitz3d	blitz3d · GitHub Topics
+https://github.com/topics/blitzmax	blitzmax · GitHub Topics
+https://github.com/Blitz-Community/mojolabs-backup	Blitz-Community/mojolabs-backup
+https://blitz-community.github.io/syntaxbomb-backup/	Code a game comp
+https://blitzdev.net/	Blitz Community
+https://www.blitzforum.de/	BlitzBasic Portal
+https://www.blitzbasic.org/forum/index.php	BlitzCoder
+https://discord.com/invite/E6kTHXn	Blitz3D "NG"
+https://nitrologic.itch.io/blitzmax/community	BlitzMax community
+https://discord.com/invite/yVxkBybBsY	BlitzMax
+https://www.socoder.net/	Socoder
+https://web.archive.org/web/20141226122921/http://www.blide.org/	BLIde
+https://archive.org/details/blitz_basic_pccd	BlitzBasic (PC CD)
+https://web.archive.org/web/20170603205639/http://www.blitzbasic.com/	The Official Blitz Website
+https://web.archive.org/web/20150208051623/http://www.blitzbasic.com/codearcs/codearcs.php	Wayback Machine
+https://web.archive.org/web/20141123210353/http://www.blitzbasic.com/b3ddocs/docs.php	Wayback Machine
+https://web.archive.org/web/20150407030731/http://www.blitzbasic.com/bpdocs/docs.php	Wayback Machine
+https://web.archive.org/web/20141224160359/http://fastlibs.com/	FastLibraries.com
+https://web.archive.org/web/20150103150236/http://www.fungamesfactory.com/	IDEal
+https://web.archive.org/web/20120301034007/http://xors3d.com/	Xors3d

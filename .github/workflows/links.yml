@@ -1,0 +1,120 @@
+name: Links
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - README.md
+      - titles.tsv
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Links answer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links with lychee
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --retry-wait-time 10
+            --timeout 30
+            --max-concurrency 8
+            --accept 200,301,302,303,307,308
+            README.md
+          output: lychee/out.md
+          format: markdown
+          fail: true
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-report
+          path: lychee/out.md
+          if-no-files-found: ignore
+
+  titles:
+    name: Pages are still the same
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check page titles
+        run: |
+          set -o pipefail
+          python .github/check_titles.py titles.tsv README.md | tee titles-out.txt
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: titles-report
+          path: titles-out.txt
+          if-no-files-found: ignore
+
+  report:
+    name: Open or update the issue
+    needs: [links, titles]
+    if: >-
+      always() && github.event_name == 'schedule' &&
+      (needs.links.result == 'failure' || needs.titles.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: reports
+
+      - name: Write the issue text
+        env:
+          LINKS_RESULT: ${{ needs.links.result }}
+          TITLES_RESULT: ${{ needs.titles.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The weekly link check of $(date -u +%Y-%m-%d) failed: [run]($RUN_URL)."
+            echo
+            echo "## Links answer (lychee): $LINKS_RESULT"
+            echo
+            if [ -f reports/lychee-report/out.md ]; then cat reports/lychee-report/out.md; else echo "No report."; fi
+            echo
+            echo "## Pages are still the same (titles.tsv): $TITLES_RESULT"
+            echo
+            echo '```'
+            if [ -f reports/titles-report/titles-out.txt ]; then cat reports/titles-report/titles-out.txt; else echo "No report."; fi
+            echo '```'
+          } > body.md
+          # An issue body or comment holds at most 65536 characters.
+          if [ "$(wc -c < body.md)" -gt 60000 ]; then
+            head -c 60000 body.md > body.cut && mv body.cut body.md
+            printf '\n```\n\n(Cut short: the full reports are in the run.)\n' >> body.md
+          fi
+
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Weekly link check failed"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi
