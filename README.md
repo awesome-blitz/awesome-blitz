@@ -35,14 +35,14 @@ Blitz Research released Blitz3D, BlitzPlus and BlitzMax as open source between 2
 
 ### Forks and reimplementations
 
-- [Blitz3D NG](https://blitz3d-ng.github.io/) - Blitz3D with LLVM code generation for 64-bit builds and macOS, plus a new IDE ([source](https://github.com/blitz3d-ng/package)).
+- [Blitz3D NG](https://blitz3d-ng.github.io/) - Blitz3D with LLVM code generation for 64-bit builds, Windows and macOS releases, Linux builds from source, and a new IDE. Some of the original samples run on macOS with few or no changes ([source](https://github.com/blitz3d-ng/package)).
 - [Blitz3D TSS](https://github.com/ZiYueCommentary/Blitz3D) - Maintained fork of Blitz3D with fixes and extensions, used by many SCP: Containment Breach projects.
-- [BlitzLLVM](https://xaymar.itch.io/blitzllvm) - Transpiler for BlitzBasic, Blitz3D and BlitzPlus code that uses LLVM, SDL3 and Vulkan ([source](https://github.com/Xaymar/BlitzLLVM)).
+- [BlitzLLVM](https://xaymar.itch.io/blitzllvm) - Compiler for BlitzBasic, Blitz3D and BlitzPlus programs on LLVM, SDL3 and Vulkan, for Windows, Linux and macOS on x64 and arm64. Adds optimisation levels, cross-compiling, a source formatter and a recompiler for old Blitz executables ([source](https://github.com/Xaymar/BlitzLLVM)).
 - [BlitzMax NG](https://blitzmax.org/) - The maintained open-source BlitzMax, with 64-bit builds for Windows, macOS, Linux, Raspberry Pi, Android and iOS ([source](https://github.com/bmx-ng/bmx-ng)).
-- [BlitzNext](https://github.com/Farbfinsternis/bltznxt) - Compiles Blitz3D source to native Windows and Linux programs through C++17 and SDL3, with its own IDE and debugger.
-- [BlitzPRO](https://github.com/Euclid-Labs-Studio/BlitzPRO) - Fork of Blitz3D TSS with Direct3D 9 and 11 renderers, Jolt Physics and FMOD 2.
+- [BlitzNext](https://github.com/Farbfinsternis/bltznxt) - Compiles Blitz3D source to native Windows and Linux programs through C++17 and SDL3, with its own IDE and debugger, plugins in place of userlibs, and Steamworks support for publishing on Steam.
+- [BlitzPRO](https://github.com/Euclid-Labs-Studio/BlitzPRO) - Fork of Blitz3D TSS with Direct3D 9 and 11 renderers, FX shaders, Jolt Physics with soft bodies, FMOD 2, multithreading and a new IDE. Used by SCP: Containment Breach 2.
 - [BlitzSharp3D](https://github.com/blitzimagine/BlitzSharp3D) - The Blitz3D engine driven from .NET languages instead of BASIC.
-- [BlitzX3D](https://github.com/Team-X3D/BlitzX3D) - Fork of Blitz3D TSS with a Direct3D 9 renderer, an ImGui-based IDE and debugger, and BASS audio.
+- [BlitzX3D](https://github.com/Team-X3D/BlitzX3D) - Fork of Blitz3D TSS with a Direct3D 9 renderer, an ImGui-based IDE and debugger with a profiler, scenes, FX shaders, asynchronous texture loading and BASS audio. Used by several SCP: Containment Breach mods.
 - [Bolt3D](https://bolt3d-engine.github.io/bolt3d/) - Blitz3D rebuilt on .NET 10 for Windows, macOS and Linux: 534 of the 536 commands, checked against Blitz3D 1.98, and 173 new ones for 3D and 2D physics, shadows, water, post effects and a GUI. With an editor, built-in help, example games and export to standalone apps ([source](https://github.com/bolt3d-engine/bolt3d)).
 - [ZiYue4D](https://github.com/ZiYueCommentary/ZiYue4D) - Small BlitzBasic compiler built on LLVM.
 
