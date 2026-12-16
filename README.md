@@ -43,7 +43,7 @@ Blitz Research released Blitz3D, BlitzPlus and BlitzMax as open source between 2
 - [BlitzPRO](https://github.com/Euclid-Labs-Studio/BlitzPRO) - Fork of Blitz3D TSS with Direct3D 9 and 11 renderers, Jolt Physics and FMOD 2.
 - [BlitzSharp3D](https://github.com/blitzimagine/BlitzSharp3D) - The Blitz3D engine driven from .NET languages instead of BASIC.
 - [BlitzX3D](https://github.com/Team-X3D/BlitzX3D) - Fork of Blitz3D TSS with a Direct3D 9 renderer, an ImGui-based IDE and debugger, and BASS audio.
-- [Bolt3D](https://github.com/bolt3d-engine/bolt3d) - Runs Blitz3D programs on .NET 10, with an editor.
+- [Bolt3D](https://bolt3d-engine.github.io/bolt3d/) - Blitz3D rebuilt on .NET 10 for Windows, macOS and Linux: 534 of the 536 commands, checked against Blitz3D 1.98, and 173 new ones for 3D and 2D physics, shadows, water, post effects and a GUI. With an editor, built-in help, example games and export to standalone apps ([source](https://github.com/bolt3d-engine/bolt3d)).
 - [ZiYue4D](https://github.com/ZiYueCommentary/ZiYue4D) - Small BlitzBasic compiler built on LLVM.
 
 ### Amiga Blitz Basic
